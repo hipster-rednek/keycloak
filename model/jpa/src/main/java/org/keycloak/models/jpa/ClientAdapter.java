@@ -219,7 +219,7 @@ public class ClientAdapter implements ClientModel, JpaModel<ClientEntity> {
 
     @Override
     public boolean validateSecret(String secret) {
-        return MessageDigest.isEqual(secret.getBytes(), entity.getSecret().getBytes());
+        return MessageDigest.isEqual(secret.getBytes(java.nio.charset.StandardCharsets.UTF_8), entity.getSecret().getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     @Override

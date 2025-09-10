@@ -141,7 +141,7 @@ public class ServerUtil {
 
     static String getDeploymentName(ModelNode operation) {
         String deploymentName = Util.getNameFromAddress(operation.get(ADDRESS));
-        if (!deploymentName.toLowerCase().endsWith(".war")) {
+        if (!deploymentName.toLowerCase(java.util.Locale.ROOT).endsWith(".war")) {
             deploymentName += ".war";
         }
 
