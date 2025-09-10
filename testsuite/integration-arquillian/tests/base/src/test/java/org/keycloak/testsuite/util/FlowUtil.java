@@ -223,7 +223,7 @@ public class FlowUtil {
         AuthenticationExecutionModel execution = new AuthenticationExecutionModel();
         execution.setRequirement(requirement);
         //KEYCLOAK-14161
-        if (flowModel.getProviderId() == "form-flow") {
+        if ("form-flow".equals(flowModel.getProviderId())) {
             execution.setAuthenticator("registration-page-form");
         }
         execution.setAuthenticatorFlow(true);
