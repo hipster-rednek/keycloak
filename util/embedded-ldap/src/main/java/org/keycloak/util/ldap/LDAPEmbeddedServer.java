@@ -379,7 +379,11 @@ public class LDAPEmbeddedServer {
                 }
             }
         } finally {
-            ldifReader.close();
+            try {
+                ldifReader.close();
+            } catch (Exception e) {
+                log.warn("Failed to close LDIF reader", e);
+            }
         }
     }
 

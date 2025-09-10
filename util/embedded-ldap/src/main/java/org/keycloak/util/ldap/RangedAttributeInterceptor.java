@@ -62,7 +62,6 @@ public class RangedAttributeInterceptor extends BaseInterceptor {
             this.name = name;
             this.min = min;
             this.max = max;
-            AttributeType type = new AttributeType(name);
         }
 
         private Entry prepareEntry(Entry e) {
