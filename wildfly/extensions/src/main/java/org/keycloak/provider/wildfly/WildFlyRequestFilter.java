@@ -23,12 +23,17 @@ import javax.servlet.Filter;
 import javax.servlet.FilterChain;
 import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
+import javax.servlet.FilterConfig;
 import javax.servlet.http.HttpServletRequest;
 
 import org.keycloak.common.ClientConnection;
 import org.keycloak.services.filters.AbstractRequestFilter;
 
 public class WildFlyRequestFilter extends AbstractRequestFilter implements Filter {
+
+    @Override
+    public void init(FilterConfig filterConfig) {
+    }
 
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
@@ -45,10 +50,18 @@ public class WildFlyRequestFilter extends AbstractRequestFilter implements Filte
         });
     }
 
+    @Override
+    public void destroy() {
+    }
+
     private ClientConnection createConnection(HttpServletRequest request) {
         return new ClientConnection() {
             @Override
             public String getRemoteAddr() {
+                String forwardedFor = request.getHeader("X-Forwarded-For");
+                if (forwardedFor != null && !forwardedFor.isEmpty()) {
+                    return forwardedFor;
+                }
                 return request.getRemoteAddr();
             }
 
