@@ -149,10 +149,17 @@ public class GitLabIdentityProvider extends OIDCIdentityProvider  implements Soc
 			}
 			if (status == 200) break;
 			response.close();
-			try {
-				Thread.sleep(200);
-			} catch (InterruptedException e) {
-				throw new RuntimeException(e);
+			
+			// Don't sleep on the last iteration
+			if (i < 9) {
+				try {
+					// Exponential backoff: 200ms, 400ms, 800ms, etc.
+					Thread.sleep(200 * (1 << Math.min(i, 4)));
+				} catch (InterruptedException e) {
+					// Restore interrupted status and exit retry loop
+					Thread.currentThread().interrupt();
+					throw new IdentityBrokerException("Interrupted while retrying Gitlab user info call");
+				}
 			}
 		}
 		if (status != 200) {
