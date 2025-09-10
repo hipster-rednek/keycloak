@@ -688,10 +688,10 @@ public class Base64
             throw e;
         }   // end catch
         finally {
-            try{ oos.close();   } catch( Exception e ){}
-            try{ gzos.close();  } catch( Exception e ){}
-            try{ b64os.close(); } catch( Exception e ){}
-            try{ baos.close();  } catch( Exception e ){}
+            try{ oos.close();   } catch( Exception e ){ /* Ignore close exception */ }
+            try{ gzos.close();  } catch( Exception e ){ /* Ignore close exception */ }
+            try{ b64os.close(); } catch( Exception e ){ /* Ignore close exception */ }
+            try{ baos.close();  } catch( Exception e ){ /* Ignore close exception */ }
         }   // end finally
 
         // Return value according to relevant encoding.
@@ -930,9 +930,9 @@ public class Base64
                 throw e;
             }   // end catch
             finally {
-                try{ gzos.close();  } catch( Exception e ){}
-                try{ b64os.close(); } catch( Exception e ){}
-                try{ baos.close();  } catch( Exception e ){}
+                try{ gzos.close();  } catch( Exception e ){ /* Ignore close exception */ }
+                try{ b64os.close(); } catch( Exception e ){ /* Ignore close exception */ }
+                try{ baos.close();  } catch( Exception e ){ /* Ignore close exception */ }
             }   // end finally
 
             return baos.toByteArray();
@@ -1285,9 +1285,9 @@ public class Base64
                 throw new IOException("Failed to gunzip", e);
             }   // end catch
             finally {
-                try{ baos.close(); } catch( Exception e ){}
-                try{ gzis.close(); } catch( Exception e ){}
-                try{ bais.close(); } catch( Exception e ){}
+                try{ baos.close(); } catch( Exception e ){ /* Ignore close exception */ }
+                try{ gzis.close(); } catch( Exception e ){ /* Ignore close exception */ }
+                try{ bais.close(); } catch( Exception e ){ /* Ignore close exception */ }
             }   // end finally
 
         }   // end if: bytes.length >= 2
