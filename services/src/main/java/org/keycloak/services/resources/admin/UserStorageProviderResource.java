@@ -142,7 +142,7 @@ public class UserStorageProviderResource {
             syncResult = syncManager.syncAllUsers(session.getKeycloakSessionFactory(), realm.getId(), providerModel);
         } else if ("triggerChangedUsersSync".equals(action)) {
             syncResult = syncManager.syncChangedUsers(session.getKeycloakSessionFactory(), realm.getId(), providerModel);
-        } else if (action == null || action == "") {
+        } else if (action == null || action.isEmpty()) {
             logger.debug("Missing action");
             throw new BadRequestException("Missing action");
         } else {
